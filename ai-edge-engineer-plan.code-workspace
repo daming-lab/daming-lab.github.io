@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"python.defaultInterpreterPath": "/opt/homebrew/Caskroom/miniconda/base/envs/edge-ai/bin/python",
+		"python.condaPath": "/opt/homebrew/Caskroom/miniconda/base/bin/conda",
+		"python.terminal.activateEnvironment": true,
+		"python.terminal.activateEnvInCurrentTerminal": true
+	}
+}
