@@ -16,6 +16,6 @@
 
 ---
 **详细日程**：
-- [Week 8: 模型转换与端侧环境搭建](week8.md)
-- [Week 9: 系统集成与内存管理](week9.md)
-- [Week 10: AI 逻辑与应用功能实现](week10.md)
+- [Week 8: 模型转换与端侧环境搭建](./week8/overview.md)
+- [Week 9: 系统集成与内存管理](./week9/overview.md)
+- [Week 10: AI 逻辑与应用功能实现](./week10/overview.md)

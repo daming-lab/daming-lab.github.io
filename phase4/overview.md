@@ -16,5 +16,5 @@
 
 ---
 **详细日程**：
-- [Week 11: 性能调优与稳定性压测](week11.md)
-- [Week 12: 作品集打磨与面试冲刺](week12.md)
+- [Week 11: 性能调优与稳定性压测](./week11/overview.md)
+- [Week 12: 作品集打磨与面试冲刺](./week12/overview.md)

@@ -16,6 +16,6 @@
 
 ---
 **详细日程**：
-- [Week 1: NumPy 基础与数学直觉](week1.md)
-- [Week 2: Transformer 架构拆解](week2.md)
-- [Week 3: 推理机制与性能瓶颈](week3.md)
+- [Week 1: NumPy 基础与数学直觉](./week1/overview.md)
+- [Week 2: Transformer 架构拆解](./week2/overview.md)
+- [Week 3: 推理机制与性能瓶颈](./week3/overview.md)

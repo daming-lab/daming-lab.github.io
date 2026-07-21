@@ -16,7 +16,7 @@
 
 ---
 **详细日程**：
-- [Week 4: 量化基础与数值模拟](week4.md)
-- [Week 5: 进阶量化与大模型优化](week5.md)
-- [Week 6: 推理引擎深度拆解](week6.md)
-- [Week 7: 底层算子优化实战](week7.md)
+- [Week 4: 量化基础与数值模拟](./week4/overview.md)
+- [Week 5: 进阶量化与大模型优化](./week5/overview.md)
+- [Week 6: 推理引擎深度拆解](./week6/overview.md)
+- [Week 7: 底层算子优化实战](./week7/overview.md)

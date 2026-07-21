@@ -2,8 +2,33 @@
 
 本仓库统一托管了 **AI Edge Engineer 12周进阶计划** 的学习文档与每日实战练习代码。
 
-- **学习大纲**：请参阅 [plan.md](file:///Users/wudaming/Workplace/Personal/ai-edge-engineer-plan/plan.md)
-- **知识图谱**：请参阅 [knowledge_graph.md](file:///Users/wudaming/Workplace/Personal/ai-edge-engineer-plan/knowledge_graph.md)
+- **学习大纲**：请参阅 [plan.md](./plan.md)
+- **知识图谱**：请参阅 [knowledge_graph.md](./knowledge_graph.md)
+
+---
+
+## 🌐 个人文档网站 (VitePress)
+
+本项目已集成 **VitePress** 个人文档网站框架，支持通过精美的网页界面阅读全套 12 周（84 天）学习笔记与大纲：
+
+### 本地阅读与开发
+
+```bash
+# 1. 安装项目依赖
+npm install
+
+# 2. 启动本地文档预览服务器
+npm run docs:dev
+
+# 3. 静态网页打包
+npm run docs:build
+```
+
+启动后在浏览器打开 `http://localhost:5173` 即可获得带侧边栏树状导航、全文搜索与深色模式的离线网页阅读体验。
+
+### 在线发布 (GitHub Pages)
+
+仓库已集成 GitHub Actions 自动化部署流水线 (`.github/workflows/deploy.yml`)。提交代码至 `main` 分支后，在仓库 **Settings -> Pages** 中设置 Source 为 **GitHub Actions**，系统将自动发布到 GitHub Pages 页面。
 
 ---
 
@@ -60,4 +85,4 @@ python phase1/week2/day8.py
 本仓库包含预设的 VS Code 工作区配置文件：
 - `.vscode/settings.json` 和 `ai-edge-engineer-plan.code-workspace`
 
-当你使用 VS Code 打开 [ai-edge-engineer-plan.code-workspace](file:///Users/wudaming/Workplace/Personal/ai-edge-engineer-plan/ai-edge-engineer-plan.code-workspace) 时，Python 扩展会自动识别并激活位于 `/opt/homebrew/Caskroom/miniconda/base/envs/edge-ai` 路径下的 `edge-ai` Conda 虚拟环境。
+当你使用 VS Code 打开 [ai-edge-engineer-plan.code-workspace](./ai-edge-engineer-plan.code-workspace) 时，Python 扩展会自动识别并激活 Conda `edge-ai` 虚拟环境。
