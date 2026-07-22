@@ -17,14 +17,17 @@
 # 1. 安装项目依赖
 npm install
 
-# 2. 启动本地文档预览服务器
+# 2. 启动本地文档开发服务器 (热重载)
 npm run docs:dev
 
-# 3. 静态网页打包
+# 3. 静态网页打包 (产物位于 .vitepress/dist)
 npm run docs:build
+
+# 4. 本地预览打包产物 (启动预览服务器)
+npm run docs:preview
 ```
 
-启动后在浏览器打开 `http://localhost:5173` 即可获得带侧边栏树状导航、全文搜索与深色模式的离线网页阅读体验。
+启动开发服务器后在浏览器打开 `http://localhost:5173`，或者在打包后启动预览服务器并在浏览器打开 `http://localhost:4173`，即可获得带侧边栏树状导航、全文搜索与深色模式的离线网页阅读体验。
 
 ### 在线发布 (GitHub Pages)
 

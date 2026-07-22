@@ -9,7 +9,8 @@ export default withMermaid(
     base: process.env.BASE_URL || '/',
     ignoreDeadLinks: true,
     markdown: {
-      lineNumbers: true
+      lineNumbers: true,
+      math: true
     },
     mermaid: {
       // Mermaid specific options
