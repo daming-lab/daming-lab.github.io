@@ -14,12 +14,46 @@
 
 $$\text{FFN}(x) = \text{Activation}(x W_1 + b_1) W_2 + b_2$$
 
-- **第一层（升维投影门，Up-Projection）**：将输入特征维度从 $d_{model}$ 升维到 $d_{ff}$（通常为 $4 \times d_{model}$），旨在将信息投影到更高维的稀疏特征空间，提供更强的拟合能力。
-- **非线性激活**：如 ReLU 或 GELU。
-- **第二层（降维投影门，Down-Projection）**：将特征维度从 $d_{ff}$ 降维回原有的 $d_{model}$，以便与残差连接进行加和，并传入下一层。
+```
+输入 x: [1, d_model]  (例如 4096 维)
+   │
+   ▼
+[1] 升维投影 (Up-Projection): x @ W1 + b1 ───► 维度膨胀: [1, d_ff] (例如 16384 维, W1 尺寸: [d_model, d_ff])
+   │
+   ▼
+[2] 非线性激活 (Activation): GELU/ReLU     ───► 维度不变: [1, d_ff] (高维特征解耦与选择性激活)
+   │
+   ▼
+[3] 降维投影 (Down-Projection): h @ W2 + b2 ───► 维度压缩: [1, d_model] (W2 尺寸: [d_ff, d_model])
+   │
+   ▼
+输出 y: [1, d_model] ───► 与残差输入 x [1, d_model] 进行逐元素相加 (Element-wise Add)
+```
+
+#### 1. 深度设计哲学：“升维 $\to$ 激活 $\to$ 降维”
+
+* **升维投影 (Up-Projection, $d_{model} \to 4 \times d_{model}$)**：
+  在原始低维空间（如 4096 维）中，多头注意力提取到的复杂语义特征往往缠绕在一起，难以被简单的线性切分。通过第一层投影将特征拉伸至 4 倍高度的稀疏空间（如 16384 维），可以将不同含义的特征解耦并散开（**高维特征解耦**，详见专题推导：[Cover 定理与高维特征解耦](./cover_theorem.md)）。
+* **非线性激活 (Non-linear Activation)**：
+  在高维空间中通过 GELU 或 Swish 做“选择性打分与过滤”，抑制无用噪声，强化高价值的语义组合特征（类似于高维隐式记忆库查表）。
+* **降维投影 (Down-Projection, $4 \times d_{model} \to d_{model}$)**：
+  将高维空间过滤后的稀疏特征重新融合提炼，压缩回原始的 $d_{model}$ 维度，以保证输出张量与输入张量 shape 完全对齐，满足残差连接 $y = x + \text{FFN}(x)$ 的加法要求。
+
+#### 2. 参数量占比 2/3 的数学推导
+
+以隐藏层维度 $d_{model}$，FFN 扩展维度 $d_{ff} = 4 d_{model}$ 为例：
+* 第一层矩阵 $W_1$ 参数量：$d_{model} \times d_{ff} = d_{model} \times (4 d_{model}) = 4 d_{model}^2$
+* 第二层矩阵 $W_2$ 参数量：$d_{ff} \times d_{model} = (4 d_{model}) \times d_{model} = 4 d_{model}^2$
+* **MLP 总参数量** $\approx 4 d_{model}^2 + 4 d_{model}^2 = \mathbf{8 d_{model}^2}$
+
+作为对比，MHA（多头注意力机制）包含 $W_Q, W_K, W_V, W_O$ 四个矩阵，每个矩阵尺寸均为 $d_{model} \times d_{model}$：
+* **MHA 总参数量** $\approx 4 \times (d_{model} \times d_{model}) = \mathbf{4 d_{model}^2}$
+
+单层 Transformer Block 的主干参数占比为：
+$$\frac{\text{MLP 参数}}{\text{MHA 参数} + \text{MLP 参数}} = \frac{8 d_{model}^2}{4 d_{model}^2 + 8 d_{model}^2} = \frac{8}{12} = \mathbf{\frac{2}{3} \ (66.7\%)}$$
 
 > [!TIP]
-> **参数占比**：MLP 的参数量通常占到整个 Transformer 块参数量的 **2/3** 左右。这是端侧部署时权重占用内存的重灾区。
+> **端侧部署启示**：由于 MLP 占据了模型整块参数量的 2/3，在移动端（如手机、车机 NPU）推理自回归 Decode 阶段时，MLP 是造成内存带宽（Memory Bandwidth）瓶颈和显存占用的最大重灾区，也是端侧 INT4/INT8 量化与权重量化压缩（如 AWQ/GPTQ）的最核心优化对象。
 
 ### 1.2 现代大模型变体：SwiGLU
 

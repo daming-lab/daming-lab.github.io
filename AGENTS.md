@@ -42,8 +42,10 @@
    - **完整可运行代码**：包含纯 C++ / Python / Java / Swift 示例与测试用例，拒绝未定义的虚构函数。
    - **思考与课后练习**：每篇文档末尾附带 2 道具备深度的思考题与解答提示。
    - **Alert 总结模块**：包含 `> [!TIP]` / `> [!IMPORTANT]` / `> [!NOTE]` 提示框。
-3. **VitePress 与 Markdown 兼容性**：
-   - 保持标准的 GitHub Flavored Markdown 语法，所有文件路径引用使用 GitHub 相对或绝对 `file://` 链接。
+3. **VitePress 与 Markdown 兼容性与超链接规范**：
+   - 保持标准的 GitHub Flavored Markdown 语法。
+   - **文档间互引规范**：文档内部之间的交叉引用必须使用 **VitePress 相对路径**（例如 `./cover_theorem.md` 或 `./week2/cover_theorem.md`），严禁在 Markdown 文档内部使用 `file://` 绝对系统路径，以确保 `npm run docs:dev` 及打包编译时 VitePress 页面路由正常解析。
+   - **术语词典同步**：在新增重要大模型 / 端侧 AI 核心概念或架构术语时，须同步更新根目录下的术语词典文件 [glossary.md](file:///Users/wudaming/Workplace/Personal/ai-edge-engineer-plan/glossary.md)。
 
 ---
 
@@ -57,3 +59,4 @@
 ---
 
 > **Antigravity 说明**：Antigravity 在协助用户进行代码重构、技术答疑或文档更新时，应始终主动遵守上述工程约束与认知图式标准。
+

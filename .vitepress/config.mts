@@ -21,6 +21,7 @@ export default withMermaid(
         { text: '项目说明', link: '/README' },
         { text: '学习大纲', link: '/plan' },
         { text: '知识图谱', link: '/knowledge_graph' },
+        { text: '术语词典', link: '/glossary' },
         {
           text: '阶段导航',
           items: [
