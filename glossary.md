@@ -15,6 +15,7 @@
 | **$d_{model}$ / $C$** | Input Feature Dimension / Hidden Size | 输入特征维度 / 隐藏层维度 | 表示单个样本或 Token 内部包含的隐层向量长度（通道数）。 |
 | **Transformer Block** | Transformer Block | Transformer 模块/层 | 大模型的基本重复构建单元，包含 MHA、FFN、RMSNorm 及残差连接。 |
 | **Cover's Theorem** | Cover's Theorem | Cover 定理 | 模式识别定理：非线性映射至高维空间后，复杂特征更易线性可分。 |
+| **Superposition** | Superposition & Entanglement | 特征叠加态与特征纠缠 | 低维空间容纳过量语义特征时的非正交混杂现象，引发 Cross-talk 干扰。 |
 
 ---
 
@@ -80,7 +81,7 @@
 * **基本概念**：现代大语言模型（LLM）与视觉 Transformer（ViT）的基本重复单元。一个大模型由数个至数十个结构相同的 Transformer Block 垂直串联堆叠而成。每个 Block 内部包含两个核心子层（MHA 负责 Token 间序列交互；FFN 负责 Token 内通道特征提取），并由归一化（LayerNorm/RMSNorm）和残差连接（Residual Connection）支撑。
 * **端侧/工程视角**：
   * **等形变换（Shape 守恒）**：输入输出张量形状严格保持为 $[B, T, d_{model}]$，保证深层网络自由堆叠。
-  * **正交分工**：MHA 处理时间轴（$1/3$ 参数），FFN/MLP 处理通道轴（$2/3$ 参数，通过 $4\times$ 升维实现高维解耦，详见 [Cover 定理与高维特征解耦](./phase1/week2/cover_theorem.md)）。
+  * **正交分工**：MHA 处理时间轴（$1/3$ 参数），FFN/MLP 处理通道轴（$2/3$ 参数，通过 $4\times$ 升维实现高维解耦，详见 [Cover 定理与高维特征解耦](./theory/cover_theorem.md)）。
   * **内存开销**：端侧自回归 Decode 推理时，每个生成的 Token 都需要遍历一遍所有 Block 的权重，是显存占用与内存带宽（Memory Bandwidth）瓶颈的核心驱动单元。
 
 ---
@@ -91,10 +92,21 @@
 * **基本概念**：模式识别中的几何定理。指出将低维空间中复杂的非线性模式通过非线性变换映射到高维空间后，样本在更高维度的空间中更容易实现线性可分。
 * **端侧/工程视角**：
   * **MLP 升维原理**：Transformer FFN 第一层将维度放大 4 倍（$d_{model} \to 4 d_{model}$），正是在利用 Cover 定理提高高维空间中的线性可分概率（$P \to 100\%$），从而使简单线性变换 $W_2$ 能轻松提炼语义。
-  * 详见专题推导与证明：[Cover 定理与高维特征解耦](./phase1/week2/cover_theorem.md)。
+  * 详见专题推导与证明：[Cover 定理与高维特征解耦](./theory/cover_theorem.md)。
+
+---
+
+### 8. 特征叠加态与纠缠 (Superposition & Feature Entanglement)
+* **中文名称**：特征叠加态与语义特征纠缠
+* **英文全称**：Superposition & Feature Entanglement
+* **基本概念**：当多维语义特征数远大于独立正交基上限 $d_{model}$ 时，神经网络在低维欧氏空间中以非正交（Nearly Orthogonal）方式混杂存储多种语义的现象。在 MHA 加权混合后，低维向量会产生交叉干扰噪声 (Cross-talk Noise)。
+* **端侧/工程视角**：
+  * **高维解耦瓶颈**：同维线性变换 $W x$ 无法消除非正交向量的内积干扰，因此必须依靠 FFN 升维（如 $4\times d_{model}$）结合 GELU/Swish 非线性门控进行提纯过滤。
+  * 详见专题推导与对比实验：[MHA 语义特征纠缠与高维解耦机制](./theory/mha_feature_entanglement.md)。
 
 ---
 
 > [!NOTE]
 > 本词典文件将随着技术学习路线持续维护与扩充。
+
 

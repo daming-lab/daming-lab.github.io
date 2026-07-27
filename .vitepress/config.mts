@@ -22,6 +22,7 @@ export default withMermaid(
         { text: '学习大纲', link: '/plan' },
         { text: '知识图谱', link: '/knowledge_graph' },
         { text: '术语词典', link: '/glossary' },
+        { text: '理论专题', link: '/theory/cover_theorem' },
         {
           text: '阶段导航',
           items: [
@@ -34,6 +35,18 @@ export default withMermaid(
       ],
 
       sidebar: {
+        '/theory/': [
+          {
+            text: '纯理论与深度数学推导 (Theory)',
+            collapsed: false,
+            items: [
+              { text: 'Cover 定理与高维特征解耦', link: '/theory/cover_theorem' },
+              { text: 'MHA 语义特征纠缠与高维解耦', link: '/theory/mha_feature_entanglement' },
+              { text: '知乎 MHA 角色理解补充', link: '/theory/zhihu_mha_role' }
+            ]
+          }
+        ],
+
         '/phase1/': [
           {
             text: 'Phase 1 概览',
@@ -66,7 +79,9 @@ export default withMermaid(
               { text: 'Day 12: RoPE 旋转位置编码', link: '/phase1/week2/day12' },
               { text: 'Day 13: LayerNorm vs RMSNorm', link: '/phase1/week2/day13' },
               { text: 'Day 14: SwiGLU 激活函数', link: '/phase1/week2/day14' },
-              { text: '知乎 MHA 角色理解补充', link: '/phase1/week2/zhihu_mha_role' }
+              { text: 'Cover 定理与高维特征解耦', link: '/theory/cover_theorem' },
+              { text: 'MHA 语义特征纠缠与高维解耦', link: '/theory/mha_feature_entanglement' },
+              { text: '知乎 MHA 角色理解补充', link: '/theory/zhihu_mha_role' }
             ]
           },
           {

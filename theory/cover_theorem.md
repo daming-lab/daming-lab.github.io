@@ -8,7 +8,7 @@
 
 ## 1. 认知图式定位：同化与感性图式 (Assimilation Schema)
 
-在 Transformer 的注意力机制（MHA）完成 Token 间的信息交换后，每个 Token 包含的语义特征在低维空间 $\mathbb{R}^{d_{model}}$ 内是**高度纠缠（Entangled）**的。如果直接进行线性切分或映射，会遇到严重的信息瓶颈。
+在 Transformer 的注意力机制（MHA）完成 Token 间的信息交换后，每个 Token 包含的语义特征在低维空间 $\mathbb{R}^{d_{model}}$ 内是**高度纠缠（Entangled）**的（详见 [MHA 语义特征纠缠与高维解耦机制](./mha_feature_entanglement.md)）。如果直接进行线性切分或映射，会遇到严重的信息瓶颈。
 
 ```mermaid
 graph TD
@@ -183,3 +183,12 @@ $$3 \times (d_{model} \times d_{ff}) = 8 d_{model}^2 \implies d_{ff} = \frac{8}{
 
 2. **思考题 2**：已知经典 FFN 参数量为 $8 d_{model}^2$，SwiGLU 升维至 $\frac{8}{3}d_{model}$ 时参数量也为 $8 d_{model}^2$。若某新型架构使用 4 个全连接矩阵的门控组合，其升维系数应该设定为多少才能保持相同的参数量？
    * *提示*：设升维系数为 $k$，则 $4 \times (d_{model} \times k \cdot d_{model}) = 8 d_{model}^2 \implies k = 2$。即升级系数应设定为 $2 \times d_{model}$。
+
+---
+
+## 7. 关联文档与引用关系 (References)
+
+* **语义纠缠与 Cross-talk 理论推导**：[MHA 语义特征纠缠与高维解耦机制](./mha_feature_entanglement.md)
+* **Transformer Block 总体架构与工程**：[Transformer Block 正交分工与物理内存模型](../phase1/week2/overview.md)
+* **全局术语定义**：[端侧 AI 与大模型术语词典](../glossary.md)
+

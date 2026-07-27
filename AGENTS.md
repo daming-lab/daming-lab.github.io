@@ -44,8 +44,11 @@
    - **Alert 总结模块**：包含 `> [!TIP]` / `> [!IMPORTANT]` / `> [!NOTE]` 提示框。
 3. **VitePress 与 Markdown 兼容性与超链接规范**：
    - 保持标准的 GitHub Flavored Markdown 语法。
-   - **文档间互引规范**：文档内部之间的交叉引用必须使用 **VitePress 相对路径**（例如 `./cover_theorem.md` 或 `./week2/cover_theorem.md`），严禁在 Markdown 文档内部使用 `file://` 绝对系统路径，以确保 `npm run docs:dev` 及打包编译时 VitePress 页面路由正常解析。
+   - **文档间互引规范**：文档内部之间的交叉引用必须使用 **VitePress 相对路径**（例如 `./cover_theorem.md` 或 `../theory/cover_theorem.md`），严禁在 Markdown 文档内部使用 `file://` 绝对系统路径，以确保 `npm run docs:dev` 及打包编译时 VitePress 页面路由正常解析。
    - **术语词典同步**：在新增重要大模型 / 端侧 AI 核心概念或架构术语时，须同步更新根目录下的术语词典文件 [glossary.md](file:///Users/wudaming/Workplace/Personal/ai-edge-engineer-plan/glossary.md)。
+4. **纯理论专题文档归档规则**：
+   - 所有不属于 Day 1 ~ Day 84 具体实践任务的纯理论推导、数学证明与深度机制剖析文档（如 Cover 定理、MHA 特征纠缠机制等），必须统一存放在根目录下的 `theory/` 文件夹中，严禁分散混杂在 `weekX/` 每日实践目录内。
+   - 新增理论文档时，须同时更新 `.vitepress/config.mts` 的 `/theory/` 专属 Sidebar 导航以及根目录 [glossary.md](file:///Users/wudaming/Workplace/Personal/ai-edge-engineer-plan/glossary.md) 的词条索引。
 
 ---
 
