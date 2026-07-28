@@ -1,0 +1,312 @@
+/* ==========================================
+   纯净阅读模式 (Zen Reading Mode) 全局 CSS
+   ========================================== */
+
+/* 彻底清除 VitePress 框架设定的 CSS 变量与侧边栏 Offset */
+html.zen-mode {
+  --vp-sidebar-width: 0px !important;
+  --vp-offset-left: 0px !important;
+  --vp-offset-right: 0px !important;
+  --vp-layout-max-width: 100% !important;
+}
+
+/* 彻底清空所有媒体查询 (@media min-width 960px / 1280px / 1440px) 注入的巨型内边距与外边距 */
+html.zen-mode body,
+html.zen-mode #app,
+html.zen-mode .VPLayout,
+html.zen-mode .VPContent,
+html.zen-mode .VPContent.has-sidebar,
+html.zen-mode .VPDoc,
+html.zen-mode .VPDoc.has-aside,
+html.zen-mode .VPDoc .content,
+html.zen-mode .VPDoc .content-container,
+html.zen-mode .vp-doc,
+html.zen-mode main {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 隐藏 VitePress 的周边侧边栏、大纲与导航栏 */
+html.zen-mode .VPNav,
+html.zen-mode .VPSidebar,
+html.zen-mode .VPDocAside,
+html.zen-mode .VPFooter,
+html.zen-mode .VPDocFooter,
+html.zen-mode .aside {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 遵从用户三条精准规则 (优先级排序: 规则1 > 规则3 > 规则2)：
+   1. 边距 > 60px 且 < 100px (设定基准 padding 为 61px)
+   2. 规则3优先于规则2：正文内容宽度硬上限为 1000px (加上 122px 内边距后容器 max-width: 1122px)
+   3. 在规则1与规则3限制下，尽量最大化内容区域，并保持居中
+*/
+html.zen-mode .VPDoc .container {
+  max-width: 1122px !important; /* 1000px 正文内容 + 122px (61px*2) 内边距 */
+  min-width: auto !important;  /* 解除 min-width 锁定，使 max-width 居中生效 */
+  width: 100% !important;
+  margin: 0 auto !important;   /* 容器水平居中 */
+  padding: 24px 61px 120px 61px !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease;
+}
+
+html.zen-mode .vp-doc {
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+/* 代码块、表格与流程图全屏展开 */
+html.zen-mode .vp-doc div[class*="language-"],
+html.zen-mode .vp-doc table,
+html.zen-mode .vp-doc .mermaid {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 顶部导航栏按钮组 */
+.zen-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.zen-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zen-nav-btn:hover {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+.zen-nav-btn.active {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+  border-color: var(--vp-c-brand-1);
+}
+
+/* 悬浮控制条 (Glassmorphism Capsule Bar) */
+.zen-floating-bar {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .zen-floating-bar {
+  background: rgba(24, 24, 27, 0.88);
+  border-color: rgba(63, 63, 70, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.zen-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--vp-c-divider);
+}
+
+.zen-bar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 18px;
+  border: none;
+  background: transparent;
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.zen-bar-btn:hover {
+  background: var(--vp-c-bg-mute);
+}
+
+.zen-bar-btn.primary {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.zen-bar-btn.primary:hover {
+  background: var(--vp-c-brand-2);
+}
+
+.zen-bar-btn.active {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+/* 音频波动动画 */
+.audio-waves {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  width: 14px;
+}
+
+.audio-waves span {
+  width: 2.5px;
+  background-color: currentColor;
+  border-radius: 1px;
+  animation: audio-wave-anim 1s infinite ease-in-out alternate;
+}
+
+.audio-waves span:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+.audio-waves span:nth-child(2) { height: 100%; animation-delay: 0.3s; }
+.audio-waves span:nth-child(3) { height: 60%; animation-delay: 0.2s; }
+
+@keyframes audio-wave-anim {
+  0% { height: 20%; }
+  100% { height: 100%; }
+}
+
+/* 白噪音设置弹出层 */
+.zen-audio-popover {
+  position: absolute;
+  bottom: 54px;
+  right: 0;
+  width: 300px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  animation: popover-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popover-fade-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.popover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.sub-text {
+  font-size: 11px;
+  color: var(--vp-c-text-2);
+}
+
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.sound-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sound-card:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.sound-card.active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.vol-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  margin-bottom: 12px;
+}
+
+.vol-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+}
+
+.vol-text {
+  width: 34px;
+  text-align: right;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+
+.timer-btn-group {
+  display: flex;
+  gap: 4px;
+}
+
+.timer-opt-btn {
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid var(--vp-c-divider);
+  background: transparent;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.timer-opt-btn.active {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+  border-color: var(--vp-c-brand-1);
+}
